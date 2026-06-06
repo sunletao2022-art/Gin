@@ -303,6 +303,14 @@ public:
         info.monoValue = value;
     }
 
+    float getMonoValue (ModSrcId id) const
+    {
+        auto& info = sources.getReference (id.id);
+        jassert (! info.poly);
+
+        return info.monoValue;
+    }
+
     void setPolyValue (ModVoice& voice, ModSrcId id, float value)
     {
         jassert (sources.getReference (id.id).poly);
